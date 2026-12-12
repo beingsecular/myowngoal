@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Whisper — whisperselling.xyz | Couple, Timer & Vanish Private Rooms</title>
+  <meta name="description" content="Private Couple Rooms, Permanent Saved Vaults, Timer Countdown Rooms, One-Time No-SS Vanish Rooms, Random Match & HD Voice/Video Calls on whisperselling.xyz." />
+  <meta name="theme-color" content="#dfe5ea" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== TRANSLUCENT GREY WATER & BOAT SCENIC BACKGROUND ==================== -->
+  <div class="water-scene" aria-hidden="true">
+    <div class="mist-glow mist-1"></div>
+    <div class="mist-glow mist-2"></div>
+    <div class="mist-glow mist-3"></div>
+
+    <!-- Ambient Drifting Sailboat on Calm Misty Water -->
+    <div class="ambient-boat-track">
+      <svg class="sailboat-svg" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Water Reflection -->
+        <ellipse cx="92" cy="103" rx="64" ry="8" fill="rgba(71, 93, 114, 0.14)" />
+        <!-- Back Sail -->
+        <path d="M88 18 L52 80 L88 80 Z" fill="rgba(255,255,255,0.72)" stroke="rgba(100,116,139,0.28)" stroke-width="1.5"/>
+        <!-- Main Sail -->
+        <path d="M94 12 C118 34 128 58 134 80 L94 80 Z" fill="rgba(255,255,255,0.9)" stroke="rgba(100,116,139,0.3)" stroke-width="1.5"/>
+        <!-- Mast -->
+        <line x1="91" y1="10" x2="91" y2="85" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Flag -->
+        <path d="M91 10 L105 14 L91 18 Z" fill="#e11d48" opacity="0.72"/>
+        <!-- Hull -->
+        <path d="M36 84 L148 84 L132 99 C112 103 68 103 50 99 Z" fill="rgba(51, 65, 85, 0.75)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+        <path d="M44 89 L140 89" stroke="rgba(255,255,255,0.4)" stroke-width="1.4"/>
+      </svg>
+    </div>
+
+    <!-- Multi-Layer Animated Translucent Water Waves -->
+    <div class="waves-wrap">
+      <svg class="wave wave-back" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M0,96 C240,150 480,40 720,96 C960,152 1200,48 1440,96 L1440,220 L0,220 Z" fill="rgba(148, 163, 184, 0.18)"/>
+      </svg>
+      <svg class="wave wave-mid" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M0,120 C300,64 560,176 860,116 C1120,62 1290,148 1440,112 L1440,220 L0,220 Z" fill="rgba(100, 116, 139, 0.15)"/>
+      </svg>
+      <svg class="wave wave-front" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="M0,144 C260,186 520,104 780,146 C1040,188 1260,112 1440,144 L1440,220 L0,220 Z" fill="rgba(255, 255, 255, 0.36)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==================== WATER & BOAT PAGE TRANSITION OVERLAY ==================== -->
+  <div id="waterTransition" class="water-transition" aria-hidden="true">
+    <div class="wt-wave-layer"></div>
+    <div class="wt-boat-glide">
+      <svg viewBox="0 0 120 80" width="94" height="62" fill="none">
+        <path d="M58 10 L32 54 L58 54 Z" fill="rgba(255,255,255,0.92)"/>
+        <path d="M62 6 C78 22 86 38 90 54 L62 54 Z" fill="#ffffff"/>
+        <line x1="60" y1="6" x2="60" y2="57" stroke="#334155" stroke-width="2"/>
+        <path d="M22 57 L98 57 L87 68 C72 71 46 71 33 68 Z" fill="#334155"/>
+      </svg>
+      <span id="wtLabel">Gliding into room...</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ==================== 1. PROFILE ONBOARDING MODAL ==================== -->
+  <div id="profileModal" class="modal-overlay hidden">
+    <div class="profile-card frosted-card">
+      <div class="brand-row">
+        <div class="brand-emblem">W</div>
+        <div>
+          <div class="brand-name">Whisper <span class="badge-mist">ATELIER</span></div>
+          <small class="brand-sub">whisperselling.xyz</small>
+        </div>
+      </div>
+
+      <h2 id="profileHeading">Create Your Profile</h2>
+      <p class="muted-text">Set your name &amp; avatar to unlock your private dashboard.</p>
+
+      <div class="field-label">Select Avatar</div>
+      <div id="avatarGrid" class="avatar-grid">
+        <button type="button" class="av-btn selected" data-avatar="⛵">⛵</button>
+        <button type="button" class="av-btn" data-avatar="🕊️">🕊️</button>
+        <button type="button" class="av-btn" data-avatar="🌊">🌊</button>
+        <button type="button" class="av-btn" data-avatar="🌙">🌙</button>
+        <button type="button" class="av-btn" data-avatar="💎">💎</button>
+        <button type="button" class="av-btn" data-avatar="🌹">🌹</button>
+        <button type="button" class="av-btn" data-avatar="🦋">🦋</button>
+        <button type="button" class="av-btn" data-avatar="👑">👑</button>
+      </div>
+
+      <div class="input-group">
+        <label for="profileNameInput">Your Name <span class="req">*</span></label>
+        <input type="text" id="profileNameInput" maxlength="24" placeholder="Enter your display name..." autocomplete="off" />
+      </div>
+
+      <div class="input-group">
+        <label for="profileVibeSelect">Mood / Vibe</label>
+        <select id="profileVibeSelect">
+          <option value="🌊 Calm & Private">🌊 Calm &amp; Private</option>
+          <option value="💕 Couple Mode">💕 Couple Mode</option>
+          <option value="⏳ Timed Talks">⏳ Timed Talks</option>
+          <option value="🛡️ Secret No-SS">🛡️ Secret No-SS</option>
+          <option value="⚡ Random Vibes">⚡ Random Vibes</option>
+        </select>
+      </div>
+
+      <button id="saveProfileBtn" class="btn btn-dark btn-full btn-lg">
+        <span>Enter Dashboard</span>
+        <span class="arrow">→</span>
+      </button>
+
+      <div class="modal-tg-note">
+        whisperselling.xyz • Direct Telegram <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer">@Be5ng</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. APP SHELL (DASHBOARD + DEDICATED ROOM PAGES) ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Top Frosted Glass Navbar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="brandHomeBtn" class="brand-btn" title="Back to Dashboard">
+          <div class="brand-emblem sm">W</div>
+          <div class="brand-text-wrap">
+            <span class="brand-name">Whisper</span>
+            <span class="brand-sub">whisperselling.xyz</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Desktop Center Nav -->
+      <nav class="desktop-nav">
+        <button class="d-nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="d-nav-btn" data-page="vaults">My Vaults <span id="navVaultCount" class="pill-mini">0</span></button>
+      </nav>
+
+      <div class="top-right">
+        <div class="online-pill" title="Live users online right now">
+          <span class="live-dot"></span>
+          <strong id="topOnlineCount">1</strong>
+          <span class="hide-xs">Online</span>
+        </div>
+
+        <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer" class="tg-pill" title="Message @Be5ng on Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+          <span>@Be5ng</span>
+        </a>
+
+        <button id="topProfileBtn" class="profile-chip" title="Edit Profile">
+          <span id="topAvatar">⛵</span>
+          <span id="topName" class="hide-sm">User</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW A: MAIN DASHBOARD (3 FEATURED ROOMS SHOWCASE) ==================== -->
+    <main id="pageDashboard" class="page-container">
+      <!-- Hero + Dashboard Greeting -->
+      <section class="hero-strip">
+        <div class="hero-left">
+          <div class="hero-kicker">⛵ Frosted Privacy • WebRTC HD Calls • Zero Clutter</div>
+          <h1>Welcome back, <span id="dashUserName" class="accent-gradient">Friend</span>.</h1>
+          <p class="hero-desc">Tap any room below to open its dedicated space — built for serene desktop &amp; mobile conversations.</p>
+        </div>
+
+        <!-- Live Dashboard KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-dot green"></span>
+            <div>
+              <strong id="kpiOnline">1</strong>
+              <small>Online Now</small>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-dot slate"></span>
+            <div>
+              <strong id="kpiRooms">0</strong>
+              <small>Active Rooms</small>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-dot teal"></span>
+            <div>
+              <strong id="kpiVaults">0</strong>
+              <small>Saved Vaults</small>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-dot rose"></span>
+            <div>
+              <strong id="kpiQueue">0</strong>
+              <small>Random Queue</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 FEATURED ROOM CARDS (Tap any card -> Water & Boat transition -> Dedicated Room Page) -->
+      <section class="showcase-section">
+        <div class="section-label-row">
+          <h2>Choose Your Room</h2>
+          <span class="tap-hint">Tap any card to open its dedicated room page ↗</span>
+        </div>
+
+        <div class="three-rooms-grid">
+          <!-- ROOM CARD 1: COUPLE & FOREVER VAULT -->
+          <article class="showcase-card card-rose" data-open-page="roomCouple" role="button" tabindex="0">
+            <div class="sc-top">
+              <div class="sc-icon rose">💕</div>
+              <span class="sc-tag rose">Private • Max 2</span>
+            </div>
+            <h3>Couple &amp; Vault Room</h3>
+            <p class="sc-desc">Your locked 2-person sanctuary. Switch between zero-log instant couple chat or a PIN-locked Permanent Vault that saves your memories forever.</p>
+
+            <ul class="sc-features">
+              <li><span>✦</span> Instant Couple Code &amp; 1-Tap Invite Link</li>
+              <li><span>💎</span> Permanent Saved Vault (Chat History + Backup)</li>
+              <li><span>🔥</span> 1x View-Once Photos &amp; Voice Notes</li>
+              <li><span>📹</span> HD P2P Audio &amp; Video Calling</li>
+            </ul>
+
+            <div class="sc-footer">
+              <span class="sc-live"><b id="liveCoupleCount">0</b> active</span>
+              <span class="sc-cta">Open Room →</span>
+            </div>
+          </article>
+
+          <!-- ROOM CARD 2: TIMER & ONE-TIME NO-SS ROOM -->
+          <article class="showcase-card card-teal" data-open-page="roomTimer" role="button" tabindex="0">
+            <div class="sc-top">
+              <div class="sc-icon teal">⏳</div>
+              <span class="sc-tag teal">Timer • No-SS Shield</span>
+            </div>
+            <h3>Timer &amp; No-SS Room</h3>
+            <p class="sc-desc">Set an exact countdown timer (5m–180m) or create a 1-Time Vanish session. Everything dissolves automatically at 00:00 with Anti-Screenshot Shield.</p>
+
+            <ul class="sc-features">
+              <li><span>⏳</span> Live Countdown Timer + 5-Min Extend</li>
+              <li><span>🛡️</span> Anti-Screenshot Blur Shield &amp; Watermark</li>
+              <li><span>🔥</span> 1-Time Self-Destruct &amp; Instant Burn</li>
+              <li><span>📞</span> Full Voice Notes, View-Once &amp; Video Calls</li>
+            </ul>
+
+            <div class="sc-footer">
+              <span class="sc-live"><b id="liveTimerCount">0</b> active</span>
+              <span class="sc-cta">Open Room →</span>
+            </div>
+          </article>
+
+          <!-- ROOM CARD 3: RANDOM MATCH -->
+          <article class="showcase-card card-indigo" data-open-page="roomRandom" role="button" tabindex="0">
+            <div class="sc-top">
+              <div class="sc-icon indigo">⚡</div>
+              <span class="sc-tag indigo">Live Matchmaking</span>
+            </div>
+            <h3>Random Match</h3>
+            <p class="sc-desc">Meet someone new across the mist in one tap. Spontaneous anonymous conversations with zero logs, full media sharing, and instant Next skip.</p>
+
+            <ul class="sc-features">
+              <li><span>⚡</span> Instant Live Queue Pairing</li>
+              <li><span>⏭️</span> 1-Tap Next / Skip Anytime</li>
+              <li><span>🎙️</span> Voice Notes &amp; 1x Disappearing Photos</li>
+              <li><span>📹</span> Private Voice &amp; Video Call Support</li>
+            </ul>
+
+            <div class="sc-footer">
+              <span class="sc-live"><b id="liveRandomQueue">0</b> waiting</span>
+              <span class="sc-cta">Open Room →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Desktop Footer -->
+      <footer class="app-footer">
+        <span>whisperselling.xyz • Frosted Water Edition • Private WebRTC &amp; Vault Engine</span>
+        <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer" class="footer-tg">Direct Telegram: <strong>@Be5ng</strong></a>
+      </footer>
+    </main>
+
+    <!-- ==================== VIEW B: DEDICATED COUPLE & FOREVER VAULT PAGE ==================== -->
+    <section id="pageRoomCouple" class="page-container sub-page hidden">
+      <div class="subpage-header">
+        <button class="back-pill" data-back-dash>← Back to Dashboard</button>
+        <div class="subpage-title-block">
+          <span class="sc-tag rose">Private 2-Person Suite</span>
+          <h1>💕 Couple &amp; Forever Vault</h1>
+          <p>Choose Instant Zero-Log Couple Room or PIN-Protected Permanent Saved Vault.</p>
+        </div>
+      </div>
+
+      <!-- Segmented Tabs -->
+      <div class="segment-tabs" data-tab-group="coupleTabs">
+        <button class="seg-btn active" data-tab="tabCoupleInstant">💕 Instant Couple Room</button>
+        <button class="seg-btn" data-tab="tabCouplePermanent">💎 Permanent Saved Vault</button>
+      </div>
+
+      <!-- Tab 1: Instant Couple Room -->
+      <div id="tabCoupleInstant" class="tab-panel active">
+        <div class="two-col-setup">
+          <div class="frosted-card setup-card">
+            <h3>Create Instant Couple Room</h3>
+            <p class="muted-text">Generates a private 2-person code + 1-tap shareable invite link. Zero logs stored anywhere.</p>
+            <div class="mini-chips">
+              <span>🔥 View-Once 1x</span>
+              <span>🎙️ Voice Notes</span>
+              <span>📹 HD Calls</span>
+            </div>
+            <button id="createCoupleBtn" class="btn btn-rose btn-full btn-lg">Create Couple Room →</button>
+          </div>
+
+          <div class="frosted-card setup-card">
+            <h3>Join Partner's Room</h3>
+            <p class="muted-text">Already have a room code from your partner? Enter it below to connect instantly.</p>
+            <div class="input-group">
+              <label for="coupleJoinCode">Room Code</label>
+              <input type="text" id="coupleJoinCode" maxlength="10" placeholder="e.g. CPL-7X9K2" class="code-input" />
+            </div>
+            <button id="joinCoupleBtn" class="btn btn-dark btn-full">Join Couple Room</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Permanent Saved Vault -->
+      <div id="tabCouplePermanent" class="tab-panel hidden">
+        <div class="two-col-setup">
+          <div class="frosted-card setup-card">
+            <h3>Create Permanent Couple Vault</h3>
+            <p class="muted-text">All texts, photos &amp; voice notes stay safely saved behind your Secret PIN. Leave &amp; return anytime.</p>
+            <div class="input-group">
+              <label for="permTitleInput">Vault Name</label>
+              <input type="text" id="permTitleInput" maxlength="32" placeholder="e.g. Our Forever Space" />
+            </div>
+            <div class="input-group">
+              <label for="permCreatePin">Secret PIN (min 4 chars)</label>
+              <input type="password" id="permCreatePin" maxlength="16" placeholder="Create secret PIN..." />
+            </div>
+            <button id="createPermBtn" class="btn btn-teal btn-full btn-lg">Create Forever Vault 💎</button>
+          </div>
+
+          <div class="frosted-card setup-card">
+            <h3>Unlock Existing Vault</h3>
+            <p class="muted-text">Enter your Vault Code &amp; Secret PIN to reload all saved couple messages.</p>
+            <div class="input-group">
+              <label for="permJoinCode">Vault Code</label>
+              <input type="text" id="permJoinCode" maxlength="10" placeholder="e.g. PRM-8A4M9" class="code-input" />
+            </div>
+            <div class="input-group">
+              <label for="permJoinPin">Secret PIN</label>
+              <input type="password" id="permJoinPin" maxlength="16" placeholder="Enter Vault PIN..." />
+            </div>
+            <button id="joinPermBtn" class="btn btn-dark btn-full">Unlock Vault</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW C: DEDICATED TIMER & ONE-TIME NO-SS PAGE ==================== -->
+    <section id="pageRoomTimer" class="page-container sub-page hidden">
+      <div class="subpage-header">
+        <button class="back-pill" data-back-dash>← Back to Dashboard</button>
+        <div class="subpage-title-block">
+          <span class="sc-tag teal">Auto-Vanish &amp; Anti-SS</span>
+          <h1>⏳ Timer &amp; No-SS Vanish Room</h1>
+          <p>Launch a timed countdown session that vanishes at 00:00, or a strict 1-Time No-SS room.</p>
+        </div>
+      </div>
+
+      <div class="segment-tabs" data-tab-group="timerTabs">
+        <button class="seg-btn active" data-tab="tabTimerCountdown">⏳ Timer Room (Countdown)</button>
+        <button class="seg-btn" data-tab="tabOneTimeNoSs">🛡️ 1-Time No-SS Vanish</button>
+      </div>
+
+      <!-- Tab 1: Timer Room -->
+      <div id="tabTimerCountdown" class="tab-panel active">
+        <div class="two-col-setup">
+          <div class="frosted-card setup-card">
+            <h3>Create Countdown Timer Room</h3>
+            <p class="muted-text">Pick how long this room should exist. When the clock hits 00:00, everything disappears automatically.</p>
+
+            <div class="field-label">Select Duration</div>
+            <div id="timerPresets" class="preset-chips">
+              <button type="button" class="preset-chip" data-min="5">5 min</button>
+              <button type="button" class="preset-chip selected" data-min="15">15 min</button>
+              <button type="button" class="preset-chip" data-min="30">30 min</button>
+              <button type="button" class="preset-chip" data-min="60">60 min</button>
+            </div>
+
+            <div class="inline-two">
+              <div class="input-group">
+                <label for="timerCustomMin">Custom (1–180m)</label>
+                <input type="number" id="timerCustomMin" min="1" max="180" value="15" />
+              </div>
+              <div class="input-group">
+                <label for="timerCreatePass">Passcode (Optional)</label>
+                <input type="password" id="timerCreatePass" maxlength="16" placeholder="Optional..." />
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="timerNoSsToggle" checked />
+              <span>🛡️ Enable Anti-Screenshot Shield &amp; Watermark</span>
+            </label>
+
+            <button id="createTimerBtn" class="btn btn-teal btn-full btn-lg">Start Timer Room ⏳</button>
+          </div>
+
+          <div class="frosted-card setup-card">
+            <h3>Join Active Timer Room</h3>
+            <p class="muted-text">Enter the Timer Room code before time runs out.</p>
+            <div class="input-group">
+              <label for="timerJoinCode">Timer Room Code</label>
+              <input type="text" id="timerJoinCode" maxlength="10" placeholder="e.g. TMR-4K8P2" class="code-input" />
+            </div>
+            <div class="input-group">
+              <label for="timerJoinPass">Passcode (if locked)</label>
+              <input type="password" id="timerJoinPass" maxlength="16" placeholder="Leave blank if none" />
+            </div>
+            <button id="joinTimerBtn" class="btn btn-dark btn-full">Enter Timer Room</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: One-Time No-SS Vanish Room -->
+      <div id="tabOneTimeNoSs" class="tab-panel hidden">
+        <div class="two-col-setup">
+          <div class="frosted-card setup-card">
+            <h3>Create 1-Time No-SS Room</h3>
+            <p class="muted-text">Single-use room protected by secret passcode + Anti-SS Blur Curtain + Live Watermark. Self-destructs permanently on exit.</p>
+            <div class="input-group">
+              <label for="otCreatePass">Secret Passcode (min 3 chars)</label>
+              <input type="password" id="otCreatePass" maxlength="16" placeholder="Set secret passcode..." />
+            </div>
+            <button id="createOneTimeBtn" class="btn btn-rose btn-full btn-lg">Create 1-Time No-SS Room 🛡️</button>
+          </div>
+
+          <div class="frosted-card setup-card">
+            <h3>Unlock 1-Time Room</h3>
+            <p class="muted-text">Once 2 people enter, the room locks forever and cannot be rejoined.</p>
+            <div class="input-group">
+              <label for="otJoinCode">Room Code</label>
+              <input type="text" id="otJoinCode" maxlength="10" placeholder="e.g. OT-9M2X5" class="code-input" />
+            </div>
+            <div class="input-group">
+              <label for="otJoinPass">Secret Passcode</label>
+              <input type="password" id="otJoinPass" maxlength="16" placeholder="Enter passcode..." />
+            </div>
+            <button id="joinOneTimeBtn" class="btn btn-dark btn-full">Unlock Vanish Room</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW D: DEDICATED RANDOM MATCH PAGE ==================== -->
+    <section id="pageRoomRandom" class="page-container sub-page hidden">
+      <div class="subpage-header">
+        <button class="back-pill" data-back-dash>← Back to Dashboard</button>
+        <div class="subpage-title-block">
+          <span class="sc-tag indigo">Spontaneous Pairing</span>
+          <h1>⚡ Random Match</h1>
+          <p>Instantly pair with someone online on whisperselling.xyz. Skip anytime with one tap.</p>
+        </div>
+      </div>
+
+      <div class="frosted-card random-hero-card">
+        <div class="random-orb-icon">⚡</div>
+        <h2>Ready to meet someone new?</h2>
+        <p class="muted-text">
+          Currently <strong id="randomPageOnline">1</strong> users online • <strong id="randomPageQueue">0</strong> waiting in queue.
+        </p>
+        <div class="mini-chips center">
+          <span>🔥 1x View-Once Pics</span>
+          <span>🎙️ Voice Notes</span>
+          <span>📞 Voice Call</span>
+          <span>📹 Video Call</span>
+          <span>⏭️ Instant Skip</span>
+        </div>
+        <button id="findRandomBtn" class="btn btn-indigo btn-lg random-go-btn">Start Random Match ⚡</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW E: MY SAVED VAULTS PAGE ==================== -->
+    <section id="pageVaults" class="page-container sub-page hidden">
+      <div class="subpage-header">
+        <button class="back-pill" data-back-dash>← Back to Dashboard</button>
+        <div class="subpage-title-block">
+          <span class="sc-tag teal">Saved on This Device</span>
+          <h1>💎 My Saved Couple Vaults</h1>
+          <p>1-tap quick unlock for your Permanent Couple Rooms.</p>
+        </div>
+      </div>
+      <div id="savedVaultsList" class="vaults-grid"></div>
+    </section>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION DOCK ==================== -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button class="m-nav-item active" data-page="dashboard">
+        <span class="m-ico">⛵</span>
+        <span>Home</span>
+      </button>
+      <button class="m-nav-item" data-page="roomTimer">
+        <span class="m-ico">⏳</span>
+        <span>Timer</span>
+      </button>
+      <button class="m-nav-item" data-page="vaults">
+        <span class="m-ico">💎</span>
+        <span>Vaults</span>
+      </button>
+      <button class="m-nav-item" id="mobileProfileNav">
+        <span class="m-ico">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 3. RANDOM SEARCHING MODAL ==================== -->
+  <div id="searchingOverlay" class="modal-overlay hidden">
+    <div class="frosted-card searching-box">
+      <div class="ripple-radar">
+        <div class="r-ring"></div>
+        <div class="r-ring delay"></div>
+        <div class="r-core">⛵</div>
+      </div>
+      <h3>Sailing across the mist...</h3>
+      <p class="muted-text">Pairing you with an online user on whisperselling.xyz</p>
+      <button id="cancelSearchBtn" class="btn btn-ghost">Cancel Search</button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. LIVE CHAT ROOM VIEW ==================== -->
+  <section id="chatView" class="chat-shell hidden">
+    <!-- Anti-SS Watermark Overlay -->
+    <div id="noSsWatermark" class="noss-watermark hidden" aria-hidden="true"></div>
+
+    <!-- Anti-SS Privacy Curtain -->
+    <div id="privacyCurtain" class="privacy-curtain hidden">
+      <div class="frosted-card curtain-card">
+        <div class="curtain-emoji">🛡️</div>
+        <h3>Anti-Screenshot Shield Active</h3>
+        <p class="muted-text">Chat concealed because focus changed or screenshot key was pressed.</p>
+        <button id="resumeShieldBtn" class="btn btn-dark">Tap to Resume</button>
+      </div>
+    </div>
+
+    <!-- Chat Header -->
+    <header class="chat-header">
+      <div class="chat-left">
+        <button id="leaveChatBtn" class="icon-btn" title="Leave Room">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="20" height="20">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div id="partnerAvatar" class="chat-avatar">⛵</div>
+        <div class="chat-meta">
+          <div class="chat-name-row">
+            <h3 id="partnerName">Waiting...</h3>
+            <span id="modeBadge" class="chat-mode-chip">Couple</span>
+            <span id="roomCodeChip" class="code-pill hidden" title="Tap to copy invite"></span>
+          </div>
+          <span id="partnerStatus" class="chat-status">Connecting...</span>
+        </div>
+      </div>
+
+      <div class="chat-right">
+        <!-- Live Countdown Pill (Timer Room Only) -->
+        <div id="timerCountdownWrap" class="timer-pill-wrap hidden">
+          <span id="timerCountdownText" class="timer-pill">⏳ 15:00</span>
+          <button id="extendTimerBtn" class="btn btn-ghost btn-xs" title="Add 5 Minutes">+5m</button>
+        </div>
+
+        <button id="audioCallBtn" class="icon-btn call-ico" title="Voice Call" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="18" height="18">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </button>
+        <button id="videoCallBtn" class="icon-btn call-ico" title="Video Call" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="18" height="18">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+        </button>
+
+        <button id="burnRoomBtn" class="btn btn-danger btn-xs hidden" title="Destroy Room Now">🔥 Burn</button>
+        <button id="exportChatBtn" class="icon-btn hidden" title="Export Saved Chat (.txt)">💾</button>
+        <button id="clearVaultBtn" class="icon-btn hidden" title="Clear Vault History">🗑️</button>
+        <button id="nextRandomBtn" class="btn btn-indigo btn-xs hidden" title="Next Match">Next ⏭</button>
+
+        <a href="https://t.me/Be5ng" target="_blank" rel="noopener noreferrer" class="chat-tg-badge">@Be5ng</a>
+      </div>
+    </header>
+
+    <!-- Room Invite / Info Banner -->
+    <div id="roomInfoBanner" class="room-banner hidden">
+      <div class="banner-info">
+        <strong id="bannerTitle">Room Ready</strong>
+        <span id="bannerSub">Share code with your partner to join.</span>
+      </div>
+      <div class="banner-right">
+        <code id="bannerCode">------</code>
+        <button id="copyRoomInviteBtn" class="btn btn-dark btn-xs">Copy Invite</button>
+      </div>
+    </div>
+
+    <!-- Messages Scroll Area -->
+    <div id="messagesList" class="messages-list"></div>
+
+    <!-- Typing Indicator -->
+    <div id="typingIndicator" class="typing-indicator hidden">
+      <span></span><span></span><span></span>
+      <small>Partner is typing...</small>
+    </div>
+
+    <!-- Voice Recording Bar -->
+    <div id="recordingBar" class="recording-bar hidden">
+      <div class="rec-left">
+        <span class="rec-dot"></span>
+        <span id="recTimer">0:00</span>
+        <span class="rec-label">Recording voice note...</span>
+      </div>
+      <div class="rec-actions">
+        <button id="cancelRecBtn" class="btn btn-ghost btn-xs">Cancel</button>
+        <button id="sendRecBtn" class="btn btn-rose btn-xs">Send 🎙️</button>
+      </div>
+    </div>
+
+    <!-- Chat Composer -->
+    <footer id="chatInputBar" class="chat-input-bar">
+      <input type="file" id="imageInput" accept="image/*" class="hidden" />
+
+      <button id="viewOnceBtn" class="icon-btn vo-btn" title="Send 1x View-Once Photo">
+        <span class="vo-badge">1</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19">
+          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </button>
+
+      <button id="normalImgBtn" class="icon-btn" title="Send Photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </button>
+
+      <input type="text" id="messageInput" placeholder="Write a message..." autocomplete="off" />
+
+      <button id="voiceRecordBtn" class="icon-btn" title="Record Voice Note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+
+      <button id="sendMsgBtn" class="send-btn" title="Send Message">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ==================== 5. VIEW-ONCE IMAGE MODAL ==================== -->
+  <div id="viewOnceModal" class="modal-overlay hidden">
+    <div class="vo-modal-wrap">
+      <div class="vo-modal-bar">
+        <span class="vo-pill-warn">🔥 View-Once Photo • Dissolves when closed</span>
+        <button id="closeViewOnceBtn" class="icon-btn light-close">✕</button>
+      </div>
+      <div class="vo-stage">
+        <img id="viewOnceImg" src="" alt="View Once" draggable="false" oncontextmenu="return false;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. INCOMING CALL MODAL ==================== -->
+  <div id="incomingCallModal" class="modal-overlay hidden">
+    <div class="frosted-card call-popup">
+      <div id="incomingCallerAvatar" class="call-avatar-pulse">📞</div>
+      <h3 id="incomingCallTitle">Incoming Video Call</h3>
+      <p id="incomingCallerName" class="muted-text">Partner is calling...</p>
+      <div class="call-popup-actions">
+        <button id="rejectCallBtn" class="call-round decline">✕</button>
+        <button id="acceptCallBtn" class="call-round accept">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. ACTIVE CALL OVERLAY ==================== -->
+  <div id="activeCallOverlay" class="call-overlay hidden">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <video id="localVideo" autoplay playsinline muted class="local-pip"></video>
+
+    <div id="audioCallVisual" class="audio-stage hidden">
+      <div class="audio-ring">
+        <div id="audioCallAvatar" class="audio-ring-core">⛵</div>
+      </div>
+      <h2 id="audioCallPartner">Partner</h2>
+      <p id="callStatusText">Calling...</p>
+    </div>
+
+    <div class="call-top-strip">
+      <span id="callTimer">00:00</span>
+      <span class="call-enc-pill">🔒 P2P Encrypted</span>
+    </div>
+
+    <div class="call-controls">
+      <button id="toggleMicBtn" class="ctrl-btn" title="Mute / Unmute">🎙️</button>
+      <button id="toggleCamBtn" class="ctrl-btn" title="Camera On / Off">📹</button>
+      <button id="endCallBtn" class="ctrl-btn end" title="End Call">📞</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
