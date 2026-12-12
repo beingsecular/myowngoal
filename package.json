@@ -1,0 +1,20 @@
+{
+  "name": "whisperselling-chat-v3",
+  "version": "3.0.0",
+  "description": "Whisper Atelier (whisperselling.xyz) \u2014 Frosted Mist Water & Boat UI, Mobile-First Dashboard, Couple & Forever Vault, Timer & No-SS Vanish Rooms, Random Match, View-Once Photos, Voice Notes & WebRTC Voice/Video Calls.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1"
+  },
+  "author": "@Be5ng (https://t.me/Be5ng)"
+}

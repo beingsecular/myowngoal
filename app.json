@@ -1,0 +1,20 @@
+{
+  "name": "Whisper Atelier v3 \u2014 whisperselling.xyz",
+  "description": "Frosted Grey Water & Boat Edition \u2014 Couple Rooms, Permanent Saved Vaults, Timer Countdown Rooms, One-Time No-SS Vanish Rooms, Random Match & WebRTC Calls.",
+  "keywords": [
+    "chat",
+    "webrtc",
+    "socket.io",
+    "couple-room",
+    "timer-room",
+    "video-call",
+    "vault",
+    "no-ss"
+  ],
+  "env": {
+    "ALLOWED_ORIGINS": {
+      "description": "Comma-separated allowed frontend origins (or * for all)",
+      "value": "*"
+    }
+  }
+}
